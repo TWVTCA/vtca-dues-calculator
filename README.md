@@ -1,6 +1,6 @@
 # VTCA Dues Calculator
 
-Interactive dues calculator for VTCA members showing current vs. proposed 
+Interactive dues calculator for VTCA members showing current vs. new 
 dues under the 2027-2030 fee restructuring.
 
 ## Covers All Four Member Types
