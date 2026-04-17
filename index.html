@@ -88,16 +88,17 @@
     background:rgba(255,255,255,.05); border:1px solid rgba(255,255,255,.09);
     border-radius:12px; padding:16px 14px; text-align:center;
   }
-  .rc-period { font-size:10px; letter-spacing:.12em; color:#7899bb; font-family:Calibri,sans-serif; text-transform:uppercase; margin-bottom:6px; }
+  .rc-period { font-size:10px; letter-spacing:.12em; color:#7899bb; font-family:Calibri,sans-serif; text-transform:uppercase; margin-bottom:2px; }
+  .rc-sublabel { font-size:9px; color:#5a7a9a; font-family:Calibri,sans-serif; font-style:italic; margin-bottom:6px; }
   .rc-amount { font-size:clamp(20px,3.5vw,28px); font-weight:bold; color:#fff; margin-bottom:6px; }
   .rc-amount.gold { color:#c9a84c; }
   .rc-badge { display:inline-flex; flex-direction:column; align-items:center; padding:4px 10px; border-radius:20px; font-size:10px; font-family:Calibri,sans-serif; min-height:32px; justify-content:center; }
-  .badge-up   { background:rgba(255,100,100,.15); border:1px solid rgba(255,100,100,.3); }
-  .badge-down { background:rgba(80,200,120,.15); border:1px solid rgba(80,200,120,.3); }
+  .badge-up   { background:rgba(150,180,220,.12); border:1px solid rgba(150,180,220,.25); }
+  .badge-down { background:rgba(150,180,220,.12); border:1px solid rgba(150,180,220,.25); }
   .badge-flat { background:rgba(150,180,220,.12); border:1px solid rgba(150,180,220,.25); }
   .pct { font-size:12px; font-weight:bold; }
-  .pct-up   { color:#ff8080; }
-  .pct-down { color:#50c878; }
+  .pct-up   { color:#99aabb; }
+  .pct-down { color:#99aabb; }
   .pct-flat { color:#99aabb; }
   .lbl { font-size:9px; color:#99aabb; margin-top:1px; }
   .rc-cap { font-size:9px; color:#c9a84c; margin-top:5px; font-style:italic; }
@@ -187,7 +188,7 @@
     <div class="site-header-text">
       <p class="org-label">Virginia Transportation Construction Alliance</p>
       <h1>Dues &amp; Fees Comparison Calculator</h1>
-      <p class="subtitle">Compare current dues with proposed 2027–2030 structure</p>
+      <p class="subtitle">Compare 2026 Dues &amp; Fees to New 2027-2030 Dues &amp; Fees Structure</p>
     </div>
     <span class="version-tag">Ver 1.1</span>
   </div>
@@ -213,7 +214,7 @@
       </button>
       <button class="type-btn" onclick="setType(&#39;associate&#39;)">
         <div class="btn-title">Associate</div>
-        <div class="btn-sub">Base dues only (proposed) · flat tiers (current)</div>
+        <div class="btn-sub">Base dues only (new) · flat tiers (current)</div>
       </button>
     </div>
   </div>
@@ -231,7 +232,7 @@
     </div>
     <div class="input-hint" id="inputHint">Enter your company's previous-year volume. Dues for a billing year are based on the prior year's reported volume.</div>
     <div class="assoc-note" id="assocNote" style="display: none;">
-      ⓘ&nbsp; Under the proposed structure, Associate members pay <strong>base dues only</strong> — no volume or revenue-based fee.
+      ⓘ&nbsp; Under the new structure, Associate members pay <strong>base dues only</strong> — no volume or revenue-based fee.
       Enter your current annual revenue to see how your current dues compare.
     </div>
   </div>
@@ -512,7 +513,7 @@ function setType(type) {
     prefix.style.display = '';
     input.classList.remove('no-prefix');
     input.placeholder  = '0';
-    hint.textContent   = 'Enter your firm\'s previous-year annual revenue. Used to calculate current dues only — proposed dues are a flat base amount.';
+    hint.textContent   = 'Enter your firm\'s previous-year annual revenue. Used to calculate current dues only — new dues are a flat base amount.';
     assocNote.style.display = 'block';
     lastTypeLabel = 'Associate';
   } else {
@@ -553,14 +554,14 @@ function calculate() {
 
   // Define periods for this member type
   const periods = isAgg
-    ? [ { label:'Current',           total:result.cur,  cap:result.capCur, isCur:true  },
-        { label:'2027 Billing Year', total:result.y27,  cap:result.cap27               },
-        { label:'2028 Billing Year', total:result.y28,  cap:result.cap28               },
-        { label:'2029 Billing Year', total:result.y29,  cap:result.cap29               },
-        { label:'2030 Billing Year', total:result.y30,  cap:result.cap30               } ]
-    : [ { label:'Current',            total:result.cur, cap:result.capCur, isCur:true  },
-        { label:'2027 Billing Year',  total:result.y27, cap:result.cap27               },
-        { label:'2028+ Billing Year', total:result.y28, cap:result.cap28               } ];
+    ? [ { label:'2026 Billing Year', subLabel:'Old D&F Structure', total:result.cur,  cap:result.capCur, isCur:true  },
+        { label:'2027 Billing Year', subLabel:'New D&F Structure',  total:result.y27,  cap:result.cap27               },
+        { label:'2028 Billing Year', subLabel:'New D&F Structure',  total:result.y28,  cap:result.cap28               },
+        { label:'2029 Billing Year', subLabel:'New D&F Structure',  total:result.y29,  cap:result.cap29               },
+        { label:'2030 Billing Year', subLabel:'New D&F Structure',  total:result.y30,  cap:result.cap30               } ]
+    : [ { label:'2026 Billing Year', subLabel:'Old D&F Structure', total:result.cur, cap:result.capCur, isCur:true  },
+        { label:'2027 Billing Year', subLabel:'New D&F Structure',  total:result.y27, cap:result.cap27               },
+        { label:'2028+ Billing Year',subLabel:'New D&F Structure',  total:result.y28, cap:result.cap28               } ];
 
   // ── Result cards ──
   const grid = document.getElementById('resultsGrid');
@@ -568,6 +569,7 @@ function calculate() {
   grid.innerHTML = periods.map((p, i) => `
     <div class="rc">
       <div class="rc-period">${p.label}</div>
+      <div class="rc-sublabel">${p.subLabel}</div>
       <div class="rc-amount${p.isCur ? '' : ' gold'}">${fmtC(p.total)}</div>
       ${p.isCur ? '' : `<div id="badge-${i}"></div>`}
       <div class="rc-cap">${p.cap ? '&#9873; Cap applied: ' + fmtC(p.cap) : ''}</div>
@@ -575,11 +577,11 @@ function calculate() {
 
   // Render % change badges (skip index 0 = Current)
   for (let i = 1; i < periods.length; i++) {
-    renderBadge('badge-' + i, pct(result.cur, periods[i].total), 'vs. Current');
+    renderBadge('badge-' + i, pct(result.cur, periods[i].total), 'vs. 2026');
   }
 
   // ── Table headers ──
-  const thLabels = ['Component', 'Current',
+  const thLabels = ['Component', '2026',
     ...periods.slice(1).map(p => p.label.replace(' Billing Year',''))];
   document.getElementById('tableHead').innerHTML =
     thLabels.map((h, i) => `<th${i === 0 ? '' : ''}>${h}</th>`).join('');
@@ -635,17 +637,16 @@ function saveWord() {
   const isAgg = currentType === 'aggregate';
   const volDisplay = isAgg ? fmtNum(rawVolume) + ' tons' : fmtC(rawVolume);
   // Derive column headers from the periods rendered by calculate()
-  const colHdrs = lastPeriods.map(p => p.isCur ? 'Current' : p.label.replace(' Billing Year',''));
+  const colHdrs = lastPeriods.map(p => p.isCur ? '2026' : p.label.replace(' Billing Year',''));
   const nDataCols = colHdrs.length - 1;
   const colW = nDataCols >= 4 ? '82pt' : '120pt';
 
   function pctCell(a, b) {
     if (!a || !b || a === 0) return '';
     const p = ((b - a) / a * 100);
-    const color = p > 0 ? '#cc3333' : p < 0 ? '#228822' : '#777777';
     const sign  = p > 0 ? '+' : '';
-    return `<br><span style="font-size:8pt;color:${color};font-weight:bold;">${sign}${p.toFixed(1)}%</span>
-            <span style="font-size:7pt;color:#777;"> vs. Current</span>`;
+    return `<br><span style="font-size:8pt;color:#777777;font-weight:bold;">${sign}${p.toFixed(1)}%</span>
+            <span style="font-size:7pt;color:#777;"> vs. 2026</span>`;
   }
 
   function summaryCell(val, cap, compareA, compareB) {
@@ -672,11 +673,15 @@ function saveWord() {
   const totals = lastPeriods.map(p => ({ v: p.total, cap: p.cap }));
   const summaryCells = totals.map((t, i) =>
     summaryCell(fmtC(t.v), t.cap, i > 0 ? result.cur : undefined, t.v)).join('');
-  const thCells = colHdrs.map(h => `<th style="width:${colW};">${h}</th>`).join('');
+  const thCells = lastPeriods.map((p, i) => {
+    const hdr = colHdrs[i];
+    const sub = p.isCur ? 'Old D&amp;F Structure' : 'New D&amp;F Structure';
+    return `<th style="width:${colW};">${hdr}<br><span style="font-size:7pt;font-weight:normal;font-style:italic;opacity:.8;">${sub}</span></th>`;
+  }).join('');
 
   const assocNoteHtml = currentType === 'associate'
     ? `<p style="font-size:8pt;color:#8b6914;margin:8pt 0 0;font-style:italic;">
-        Note: Associate members pay base dues only under the proposed structure — no revenue-based fee applies in 2027 and beyond.
+        Note: Associate members pay base dues only under the new structure — no revenue-based fee applies in 2027 and beyond.
        </p>` : '';
 
   const aggNoteHtml = isAgg
